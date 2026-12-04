@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: User guides
+    url: https://github.com/consolecenterstudio/ps5-center/tree/main/docs/guides
+    about: Find setup and troubleshooting steps.
+  - name: PS5 Backup Center
+    url: https://github.com/consolecenterstudio/ps5-backup-center/issues
+    about: Backups, restores, sync and transfers belong to the sister app.

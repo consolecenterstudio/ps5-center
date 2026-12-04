@@ -1,0 +1,13 @@
+<!doctype html><html><head><style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#05020f}
+.sky{position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 42%,rgba(107,60,255,.30),rgba(107,60,255,0) 70%),linear-gradient(#07031a 0%,#0d0630 55%,#140a45 74%,#05020f 100%)}
+svg{position:absolute;inset:0}
+.ic{position:absolute;left:1000px;top:40px;width:780px;height:780px;mix-blend-mode:screen;
+ -webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
+.rf{position:absolute;left:1000px;top:40px;width:780px;height:780px;mix-blend-mode:screen;transform-origin:50% 700px;transform:scaleY(-1);filter:blur(5px);opacity:.45;
+ -webkit-mask-image:linear-gradient(to top,#000 0%,transparent 34%),radial-gradient(closest-side,#000 60%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to top,#000 0%,transparent 34%),radial-gradient(closest-side,#000 60%,transparent 100%);mask-composite:intersect}
+</style></head><body><div class="sky"></div>
+<svg width="1920" height="1080"><defs><linearGradient id="hz" x1="0" x2="1"><stop offset="0" stop-color="#8f63ff" stop-opacity="0"/><stop offset=".55" stop-color="#a77bff" stop-opacity=".5"/><stop offset=".8" stop-color="#d9c8ff" stop-opacity=".75"/><stop offset="1" stop-color="#a77bff" stop-opacity=".2"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+<path d="M0 640 C 500 640, 900 600, 1250 560 S 1750 510, 1920 540" fill="none" stroke="url(#hz)" stroke-width="3" filter="url(#b)" opacity=".75"/>
+<path d="M0 640 C 500 640, 900 600, 1250 560 S 1750 510, 1920 540 L1920 1080 L0 1080Z" fill="#06021a" opacity=".5"/></svg>
+<img class="rf" src="../ps5-center-icones/codex-A4.png"><img class="ic" src="../ps5-center-icones/codex-A4.png"></body></html>

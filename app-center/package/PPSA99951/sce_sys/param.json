@@ -1,0 +1,95 @@
+{
+  "ageLevel": {
+    "default": 0
+  },
+  "applicationCategoryType": 0,
+  "applicationDrmType": "free",
+  "attribute": 1644167168,
+  "attribute2": 0,
+  "attribute3": 1048576,
+  "conceptId": "99951",
+  "contentBadgeType": 1,
+  "contentId": "UP9000-PPSA99951_00-PS5CENTER0000001",
+  "contentVersion": "00.001.000",
+  "downloadDataSize": 256,
+  "gameIntent": {
+    "permittedIntents": [
+      {
+        "intentType": "launchActivity"
+      }
+    ]
+  },
+  "localizedParameters": {
+    "defaultLanguage": "fr-FR",
+    "fr-FR": {
+      "titleName": "PS5 Center"
+    },
+    "fr-CA": {
+      "titleName": "PS5 Center"
+    },
+    "en-US": {
+      "titleName": "PS5 Center"
+    },
+    "en-GB": {
+      "titleName": "PS5 Center"
+    },
+    "es-ES": {
+      "titleName": "PS5 Center"
+    },
+    "es-419": {
+      "titleName": "PS5 Center"
+    },
+    "it-IT": {
+      "titleName": "PS5 Center"
+    },
+    "de-DE": {
+      "titleName": "PS5 Center"
+    },
+    "nl-NL": {
+      "titleName": "PS5 Center"
+    },
+    "pl-PL": {
+      "titleName": "PS5 Center"
+    },
+    "pt-BR": {
+      "titleName": "PS5 Center"
+    },
+    "pt-PT": {
+      "titleName": "PS5 Center"
+    },
+    "ru-RU": {
+      "titleName": "PS5 Center"
+    },
+    "tr-TR": {
+      "titleName": "PS5 Center"
+    },
+    "ar-AE": {
+      "titleName": "PS5 Center"
+    },
+    "ja-JP": {
+      "titleName": "PS5 Center"
+    },
+    "ko-KR": {
+      "titleName": "PS5 Center"
+    },
+    "zh-Hans": {
+      "titleName": "PS5 Center"
+    },
+    "zh-Hant": {
+      "titleName": "PS5 Center"
+    },
+    "vi-VN": {
+      "titleName": "PS5 Center"
+    }
+  },
+  "masterVersion": "01.00",
+  "pubtools": {
+    "creationDate": "2026-11-23 00:00:00",
+    "toolVersion": "2.00",
+    "loudnessSnd0": "-28.00"
+  },
+  "requiredSystemSoftwareVersion": "0x0000000000000000",
+  "sdkVersion": "0x0000000000000000",
+  "titleId": "PPSA99951",
+  "versionFileUri": ""
+}

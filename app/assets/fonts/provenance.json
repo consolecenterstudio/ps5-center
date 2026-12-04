@@ -1,0 +1,110 @@
+{
+ "generator": "build-system/make_fonts.py",
+ "google_fonts_commit": "86aced91de05cd4f96a06838124cca45be337b2b",
+ "license": "OFL-1.1",
+ "upstream": {
+  "inter": "https://github.com/rsms/inter (4.001)",
+  "arabic": "https://github.com/notofonts/arabic (NotoSansArabic-v2.012, commit 6c8320740db19efbb3127c3697b0ee5d0fa62319)",
+  "cjk": "https://github.com/notofonts/noto-cjk (Sans2.004, commit 523d033d6cb47f4a80c58a35753646f5c3608a78)"
+ },
+ "fonttools": "4.68.0",
+ "files": [
+  {
+   "file": "inter-ext-medium.ttf",
+   "source": "https://raw.githubusercontent.com/google/fonts/86aced91de05cd4f96a06838124cca45be337b2b/ofl/inter/Inter[opsz,wght].ttf",
+   "source_sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+   "version": "4.001",
+   "instance": {
+    "opsz": 14,
+    "wght": 500
+   },
+   "codepoints": 1961,
+   "bytes": 124188,
+   "sha256": "4e1210bc53fce0e66b5952cb2d43216e96d7f7db022d3dcea7f7222ec55f0e03"
+  },
+  {
+   "file": "inter-ext-semibold.ttf",
+   "source": "https://raw.githubusercontent.com/google/fonts/86aced91de05cd4f96a06838124cca45be337b2b/ofl/inter/Inter[opsz,wght].ttf",
+   "source_sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+   "version": "4.001",
+   "instance": {
+    "opsz": 14,
+    "wght": 600
+   },
+   "codepoints": 1961,
+   "bytes": 124724,
+   "sha256": "e8648f1ac45c31b18caf322ee968f69f5509563d35e46060c1768911180d7074"
+  },
+  {
+   "file": "arabic.ttf",
+   "source": "https://raw.githubusercontent.com/google/fonts/86aced91de05cd4f96a06838124cca45be337b2b/ofl/notosansarabic/NotoSansArabic[wdth,wght].ttf",
+   "source_sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e",
+   "version": "2.012",
+   "instance": {
+    "wght": 500,
+    "wdth": 100
+   },
+   "codepoints": 1208,
+   "bytes": 101236,
+   "sha256": "f15932716ccb05f4b68f446befe552911a9f2e4d5fa15b08dcf336110620c932"
+  },
+  {
+   "file": "cjk-sc.ttf",
+   "source": "https://raw.githubusercontent.com/google/fonts/86aced91de05cd4f96a06838124cca45be337b2b/ofl/notosanssc/NotoSansSC[wght].ttf",
+   "source_sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+   "version": "2.004",
+   "instance": {
+    "wght": 500
+   },
+   "codepoints": 7457,
+   "bytes": 2216524,
+   "sha256": "d916893453beed9f005f61ab1a0f08c57b67a8264d58ed4641110b03a6b51a7b"
+  },
+  {
+   "file": "cjk-tc.ttf",
+   "source": "https://raw.githubusercontent.com/google/fonts/86aced91de05cd4f96a06838124cca45be337b2b/ofl/notosanstc/NotoSansTC[wght].ttf",
+   "source_sha256": "864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f",
+   "version": "2.004",
+   "instance": {
+    "wght": 500
+   },
+   "codepoints": 6095,
+   "bytes": 1956484,
+   "sha256": "3889e05cd23830762a26c1d05792041a77e6f121db7245d2843cf289cfb3c510"
+  },
+  {
+   "file": "cjk-jp.ttf",
+   "source": "https://raw.githubusercontent.com/google/fonts/86aced91de05cd4f96a06838124cca45be337b2b/ofl/notosansjp/NotoSansJP[wght].ttf",
+   "source_sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f",
+   "version": "2.004",
+   "instance": {
+    "wght": 500
+   },
+   "codepoints": 7486,
+   "bytes": 2255068,
+   "sha256": "f550e5e8945b5bef1df029eeab215c8dd9bb12f5b7bd3b957617e3c10d2b4e48"
+  },
+  {
+   "file": "cjk-kr.ttf",
+   "source": "https://raw.githubusercontent.com/google/fonts/86aced91de05cd4f96a06838124cca45be337b2b/ofl/notosanskr/NotoSansKR[wght].ttf",
+   "source_sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+   "version": "2.004",
+   "instance": {
+    "wght": 500
+   },
+   "codepoints": 3395,
+   "bytes": 564644,
+   "sha256": "397e348442ab81c6072759799bbaa92bb5d8b48abcd9b7a75427750cdf715561"
+  }
+ ],
+ "licenses": {
+  "OFL-NotoSansArabic.txt": {
+   "source": "https://raw.githubusercontent.com/google/fonts/86aced91de05cd4f96a06838124cca45be337b2b/ofl/notosansarabic/OFL.txt",
+   "sha256": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96"
+  },
+  "OFL-NotoSansCJK.txt": {
+   "source": "https://raw.githubusercontent.com/google/fonts/86aced91de05cd4f96a06838124cca45be337b2b/ofl/notosanssc/OFL.txt",
+   "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+  }
+ }
+}

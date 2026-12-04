@@ -1,0 +1,92 @@
+name: Bug report
+description: Report a problem with the TV app, the web interface, the phone or the shared engine.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the existing issues and Settings › What's new before reporting.
+        Remove player names, console names, hostnames, private addresses, passwords, tokens, invitation links and pairing codes from screenshots and logs. For security problems, follow the [security policy](https://github.com/consolecenterstudio/ps5-center/security/policy).
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      description: Read the version in Settings › About.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: engine_version
+    attributes:
+      label: Engine version
+      description: Shown next to the app version in Settings › About. The engine is shared with PS5 Backup Center and can differ from the app version.
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Where did it happen?
+      options:
+        - TV app
+        - Web interface on a computer
+        - Web interface on a phone or tablet
+        - Both TV and web
+        - Background task or engine
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Home and notifications
+        - House, health and fans
+        - Games and covers
+        - Install on several PS5s, .pkg and moves
+        - Store, Orbit and BlackBox
+        - Players, parental controls and extra time
+        - Resume, Game night and launching games
+        - Trophies, House recap and Highlights
+        - Gallery and editing
+        - Friends, invitations and remote play
+        - Settings, languages, themes and keyboard
+        - Updates and troubleshooting
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and result
+      description: List the steps, the expected result, the actual result and the exact message shown.
+      placeholder: |
+        1. Opened Games, then Install a game.
+        2. Ticked two consoles.
+        Expected:
+        Actual:
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Relevant setup
+      description: How many consoles, firmware versions, storage type, and the apps installed (Orbit, BlackBox, PS5 Backup Center). Do not include private addresses or credentials.
+  - type: input
+    id: language_theme
+    attributes:
+      label: Language and theme
+      description: Useful for text, layout, keyboard, font or contrast problems.
+  - type: dropdown
+    id: game_running
+    attributes:
+      label: Was a game running?
+      options:
+        - Not applicable or not sure
+        - No
+        - Yes, on this PS5
+        - Yes, on another PS5
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized screenshots or logs
+      description: Attach the report from Settings › Troubleshooting if you can. Review attachments first; do not upload invitation links, pairing codes, tokens or credentials in a public issue.

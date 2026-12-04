@@ -1,0 +1,30 @@
+{
+ "id": "/",
+ "name": "PS5 Center",
+ "short_name": "PS5 Center",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#03021c",
+ "theme_color": "#03021c",
+ "icons": [
+  {
+   "src": "/center/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/center/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/center/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

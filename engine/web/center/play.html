@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS5 Center</title>
+<style>
+:root{--bg:#0b0f17;--fg:#e9eef7;--mut:#93a0b6;--warn:#ffb454;--acc:#4c8dff;--pc:#8f7bff;--ok:#3ecf8e;--bad:#ff6b6b}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif}
+main{display:flex;flex-direction:column;height:100%}
+header{display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap;position:relative}
+header b{font-size:16px}#st{color:var(--mut)}#pad{color:var(--mut);margin-inline-start:auto}
+button{background:#1c2638;color:var(--fg);border:1px solid #2c3a55;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+button[aria-pressed="true"]{border-color:var(--pc);color:#d9d2ff}
+button:focus-visible{outline:2px solid var(--pc);outline-offset:2px}
+#v{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#000;position:relative}
+canvas{max-width:100%;max-height:100%;aspect-ratio:16/9;image-rendering:auto}
+#msg{padding:12px 16px;color:var(--warn)}#msg:empty{display:none}
+#ask{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}#ask:empty{display:none}
+#ask input{background:#121a28;color:var(--fg);border:1px solid #2c3a55;border-radius:8px;padding:6px 10px;font:inherit;min-width:12em}
+/* C16 : la qualité, la ligne de liaison, le pavé tactile, la proposition de baisser la définition */
+[hidden]{display:none!important}
+#qp{position:absolute;top:100%;inset-inline-end:16px;z-index:5;background:#151c2b;border:1px solid #2c3a55;border-radius:12px;padding:14px;display:grid;gap:10px;box-shadow:0 10px 30px rgb(0 0 0/50%);max-width:calc(100vw - 32px)}
+#qp .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}#qp .k{color:var(--mut);min-width:6.5em}
+#qp .row button{border-radius:99px;padding:3px 12px}#qp .row button[aria-pressed="true"]{background:var(--pc);border-color:var(--pc);color:#120b2e;font-weight:600}
+#qp small{color:var(--mut)}
+#hud{position:absolute;top:10px;inset-inline-start:12px;background:rgb(8 10 16/78%);border-radius:99px;padding:4px 12px;font-size:13px;display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums;pointer-events:none}
+#hud i{width:9px;height:9px;border-radius:50%;background:var(--mut)}#hud i.ok{background:var(--ok)}#hud i.mid{background:var(--warn)}#hud i.bad{background:var(--bad)}
+#tp{position:absolute;bottom:12px;left:30%;width:40%;height:34%;border:2px dashed rgb(143 123 255/85%);background:rgb(143 123 255/12%);border-radius:16px;display:grid;place-items:center;text-align:center;color:#d9d2ff;font-size:13px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+#tp b{display:block;font-size:15px}#tp.on{background:rgb(143 123 255/22%)}
+#lost{position:absolute;bottom:12px;inset-inline-start:12px;background:rgb(40 28 10/92%);border:1px solid rgb(255 180 84/50%);color:#ffd7a3;border-radius:10px;padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 24px)}
+</style></head>
+<body><main>
+<header><b id="ti"></b><span id="st"></span><span id="pad"></span><button id="qb" aria-expanded="false" aria-controls="qp"></button><button id="hb" aria-pressed="false"></button><button id="tb" aria-pressed="false" hidden></button><button id="fs"></button>
+<div id="qp" hidden></div></header>
+<div id="msg"></div>
+<form id="ask"></form>
+<div id="v"><canvas id="c" width="1280" height="720"></canvas><div id="hud" hidden><i></i><span></span></div><div id="tp" hidden></div><div id="lost" hidden></div></div>
+</main>
+<script src="/play/play.js"></script>
+</body></html>

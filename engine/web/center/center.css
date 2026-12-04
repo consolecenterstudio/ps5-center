@@ -1,0 +1,317 @@
+/* PS5 Center (web) : mêmes cartes que la télé, accent violet (--app, déjà dans chaque thème). */
+.pc { --pc: var(--app); }
+.pc-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pc-top .pills button.active { background: var(--pc); color: #140a2e; }
+.pc-h { font-size: 24px; margin: 22px 0 12px; }
+.pc-h small { font-size: 14px; font-weight: 400; color: var(--muted); margin-inline-start: 10px; }
+.pc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+.pc-card { display: flex; gap: 14px; text-align: start; padding: 18px; border-radius: 18px; background: var(--panel); border: 2px solid var(--line); color: var(--text); cursor: pointer; min-width: 0; }
+.pc-card:hover, .pc-card:focus-visible { border-color: var(--pc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pc) 25%, transparent); outline: none; }
+.pc-card.dim { border-style: dashed; }  /* éteinte : l'image pâlit, le texte reste lisible (contraste ≥ 4,5:1, lot 52) */
+.pc-card.dim img { opacity: .4; }
+.pc-card.dim, .pc-card.dim * { color: var(--muted); }
+.pc-card img, .pc-actions img { width: 92px; height: 92px; object-fit: contain; flex: none; }
+.pc-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.pc-name { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 9px; }
+.pc-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--muted); flex: none; }
+.pc-dot.ok { background: var(--ok); } .pc-dot.warn { background: var(--warn); }
+.pc-line, .pc-fg { font-size: 13.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-fg { color: var(--text); }
+.pc-free { font-size: 15px; margin-top: 4px; }
+.pc-bar, .pc-mem { height: 8px; border-radius: 5px; background: color-mix(in srgb, var(--text) 12%, transparent); overflow: hidden; }
+.pc-bar i, .pc-mem i { display: block; height: 100%; background: var(--pc); border-radius: 5px; }
+.pc-bar i.low { background: var(--warn); }
+.pc-mem { display: inline-block; width: 140px; vertical-align: middle; margin-inline-end: 8px; }
+.pc-bc { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+.pc-bc b.ok, .pc .ok { color: var(--ok); } .pc-bc b.warn, .pc .warn { color: var(--warn); } .pc .bad { color: var(--bad); }
+.pc-bc b { direction: ltr; unicode-bidi: isolate; }  /* « 3.2.10 → 3.2.18 » reste dans l'ordre en arabe */
+.pc-alone { grid-column: span 2; padding: 22px; border-radius: 18px; border: 2px dashed var(--line); }
+.pc-alone h2 { margin: 0 0 8px; font-size: 20px; }
+.pc-sheet { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; align-items: start; }
+.pc-sheet h3 { font-size: 13px; letter-spacing: .06em; color: var(--pc); margin: 14px 0 8px; }
+.pc-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); margin-bottom: 8px; }
+.pc-row.dim, .pc-row.dim * { color: var(--muted); }
+.pc-row small { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
+.pc-right { display: flex; gap: 10px; align-items: center; }
+.pc .pill { font-size: 12.5px; border-radius: 999px; padding: 3px 11px; background: color-mix(in srgb, currentColor 14%, transparent); white-space: nowrap; }
+.pc-actions { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
+.pc-actions img { align-self: center; width: 120px; height: 120px; }
+.pc-actions button { text-align: start; }
+.pc-views { margin: 4px 0 14px; width: max-content; }
+.pc-views button.active { background: var(--pc); color: #140a2e; }
+/* L'aide « Touche « m » » : une ligne à elle sous la rangée des vues (elle chevauchait « Tâches », « Soirée jeu ») ;
+   rien au tactile, où il n'y a pas de clavier. */
+.pc-viewkey { display: block; margin: -8px 0 14px 6px; font-size: 12px; }
+@media (hover: none), (pointer: coarse) { .pc-viewkey { display: none; } }
+.pc .pill.here { background: color-mix(in srgb, var(--pc) 35%, transparent); color: var(--text); }
+.pc-banner { margin: 16px 0 0; padding: 12px 16px; border-radius: 14px; border: 2px solid var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); }
+.pc-click { cursor: pointer; }
+.pc-libsheet { margin: -4px 0 10px; padding: 12px 18px; border-radius: 0 0 14px 14px; background: var(--panel); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pc-libsheet p { flex-basis: 100%; margin: 0 0 4px; }
+.pc-invite { width: 100%; text-align: start; color: var(--text); cursor: pointer; font: inherit; }
+.pc-accent { color: var(--pc); }
+.pc-radio { display: block; padding: 10px 0; }
+.pc-code { font-size: 44px; font-weight: 700; letter-spacing: .12em; text-align: center; margin: 8px 0 14px; color: var(--pc); }
+.pc-wait { padding: 12px 16px; border-radius: 14px; border: 1px solid var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); margin: 0 0 12px; }
+.pc-grp-row { display: flex; gap: 10px; align-items: center; margin: 6px 0; }
+.pc-grp-row input[data-gn] { flex: 1; min-width: 0; }
+.pc-grp-row input[type=number] { width: 64px; }
+.pc-welcome { padding: 26px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); }
+.pc-welcome b { display: block; font-size: 22px; margin: 14px 0 8px; }
+.pc-welcome p { color: var(--muted); line-height: 1.5; margin: 0; }
+.pc-num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, var(--pc) 28%, transparent); font-weight: 600; }
+.pc-center { text-align: center; margin-top: 26px; }
+.pc-center .primary { min-width: 260px; min-height: 48px; }
+.pc-warn { color: var(--warn, #f0b867); }
+.pc-ok { color: var(--ok, #5fd39a); }
+.pc-queue { border-inline-start: 4px solid var(--warn, #f0b867); }
+.pc-credits { padding-inline-start: 18px; color: var(--muted); line-height: 1.6; }
+.pc-credits b { color: var(--text); }
+.pc-todo-h { font-size: 13px; letter-spacing: .06em; color: var(--pc); margin: 22px 0 10px; }
+.pc-todo { text-align: start; padding: 16px 18px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); border-inline-start: 5px solid var(--muted); color: var(--text); cursor: pointer; }
+.pc-todo.warn { border-inline-start-color: var(--warn); }
+.pc-todo small { display: block; color: var(--muted); margin-top: 4px; }
+.pc-big { font-size: 20px; font-weight: 600; margin: 4px 0; }
+.pc-table { width: 100%; border-collapse: collapse; }
+.pc-table th { text-align: start; font-size: 12px; letter-spacing: .06em; color: var(--pc); padding: 8px; }
+.pc-table td { padding: 10px 8px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .pc-sheet { grid-template-columns: 1fr; } .pc-alone { grid-column: auto; } }
+/* Page à part (/center) : la barre du haut de PS5 Center, et un lien vers Backup Center. */
+.pc-page .top { gap: 18px; }
+.pc-logo { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+.pc-logo.big { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 8px; display: block; }
+.pc-page .engine { margin-inline-start: auto; }
+.pc-page .pc-cross { text-decoration: none; color: var(--text); }
+.pc-page .pc-top h1 { display: none; }  /* le titre est déjà dans la barre du haut */
+.pc-page .pc-top { justify-content: flex-end; margin-top: 18px; }
+
+/* Téléphone (375 px) : tout au doigt (44 px), rien ne dépasse, aucun défilement horizontal. */
+@media (max-width: 600px) {
+  /* Onglets : sur une ligne quand ils tiennent, sinon sur deux (ru « Обновления », de…) : jamais un mot sur le voisin (lot 63) */
+  .pc-top .pills { width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; padding: 4px; box-sizing: border-box; border-radius: 22px; overflow: visible; }
+  .pc-top .pills button { flex: 1 1 auto; min-height: 44px; padding: 6px 8px; font-size: 12px; line-height: 1.15; white-space: nowrap; }
+  .pc-views { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; background: none; }
+  .pc-views button { min-height: 40px; border: 1px solid var(--line); }
+  .pc-grid { grid-template-columns: minmax(0, 1fr); }
+  .pc-h { font-size: 22px; }
+  .pc-h small { display: block; margin: 6px 0 0; }
+  .pc-row { flex-wrap: wrap; align-items: flex-start; }
+  .pc-row > :first-child { flex: 1 1 170px; min-width: 0; overflow-wrap: anywhere; }
+  .pc-right { flex-wrap: wrap; justify-content: flex-end; margin-inline-start: auto; max-width: 100%; }
+  .pc button.small, .pc-libsheet button, .pc-actions button { min-height: 44px; }
+  .pc-libsheet button { flex: 1 1 100%; }
+  .modal .dialog select, .modal .dialog input:not([type=radio]):not([type=checkbox]) { width: 100%; box-sizing: border-box; min-height: 44px; }
+  .pc-radio { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 0; }
+  .pc-radio input { width: 22px; height: 22px; flex: 0 0 auto; margin: 0; }
+  .pc-cross { min-height: 44px; display: inline-flex; align-items: center; }
+  .pc .pills:not(.pc-top .pills) { flex-wrap: wrap; gap: 6px; background: none; padding: 0; border-radius: 0; overflow: visible; }  /* sur plusieurs lignes : rien de rogné dans les coins */
+  .pc .pills:not(.pc-top .pills) button { min-height: 44px; border: 1px solid var(--line); }
+  .pc select { width: 100%; min-height: 44px; box-sizing: border-box; }
+  .pc input[type=range] { width: 140px; min-height: 44px; }
+  /* Lot 63 : le reste au doigt (44 px) et les textes longs sur plusieurs lignes */
+  #pc-gear { width: 44px; height: 44px; }
+  .pc-log-tools input[type=search] { min-height: 44px; box-sizing: border-box; }
+  .pc-fg { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Lisibilité (lot 52) : thème clair, contraste ≥ 4,5:1 — le vert « à jour » foncé sur fond clair, texte blanc sur
+   l'onglet actif (violet). Seulement sur la page de PS5 Center (ce fichier n'est chargé que là). */
+[data-theme="clair"] { --ok: #0d7046; }
+[data-theme="clair"] .pc .pills button.active, [data-theme="clair"] .pc-top .pills button.active { color: #fff; }
+
+/* Lot 59 : journal du moteur (lecture seule) */
+.pc-log-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.pc-log-tools input[type=search] { flex: 1 1 260px; min-width: 0; }
+.pc-log { max-height: 62vh; overflow: auto; border: 1px solid var(--line, #3a2e6c); border-radius: 12px; padding: 6px 0; }
+.pc-log-row { display: flex; gap: 14px; padding: 5px 14px; font-size: 13px; line-height: 1.45; }
+.pc-log-row:nth-child(odd) { background: rgba(255, 255, 255, .03); }
+.pc-log-row time { flex: 0 0 auto; color: var(--muted, #a7a0c4); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.pc-log-row span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; direction: ltr; unicode-bidi: isolate; text-align: start; }
+@media (max-width: 600px) { .pc-log-row { flex-direction: column; gap: 0; } }
+
+/* Lot 62 : sessions de jeu, par jour */
+.pc .pc-day { margin: 18px 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.pc .pc-ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* Lot 68 : « Joué cette semaine » (accueil) */
+.pc-week { margin-top: 18px; padding: 16px 20px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+.pc-week h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .06em; color: var(--pc); }
+.pc-week-in { display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: center; }
+.pc-week-in > div { display: grid; gap: 4px; min-inline-size: 160px; }
+.pc-week-total { font-size: 34px; line-height: 1.1; }
+.pc-week-top { flex: 1 1 260px; max-inline-size: 560px; margin: 0; padding-inline-start: 24px; display: grid; gap: 6px; min-inline-size: 0; list-style: decimal; }
+.pc-week-top li::marker { color: var(--pc); font-weight: 700; }
+.pc-week-top li { display: list-item; }
+.pc-week-top li > span, .pc-week-top li > b { display: inline; } .pc-week-top li > b { float: inline-end; margin-inline-start: 12px; }
+.pc-week-top li span { min-inline-size: 0; overflow-wrap: anywhere; }
+.pc-week-top li b { white-space: nowrap; }
+
+/* Lot 76 : jaquettes des listes de jeux (classes .cover / .placeholder de Backup Center). Taille fixe : rien ne saute
+   quand l'image arrive. La carte de repli garde le titre, en plus petit pour une vignette de 56 px. */
+.pc-game { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.pc-game > div:last-child { min-width: 0; }
+.pc-cover { width: 56px; height: 56px; flex: none; border-radius: 12px; }
+.pc-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pc-cover .placeholder { background: #2f5fc4 linear-gradient(160deg, #5b4fd0, #2f5fc4 55%, #142a5e); padding: 6px; font-size: 10px; line-height: 1.2; color: #fff; }
+
+/* Lot 77 : Paramètres en rubriques ; listes compactes (Paramètres › Affichage). */
+.pc-setbody { max-width: 980px; }
+.pc-setbody select { min-height: 44px; }
+.pc-news { padding-inline-start: 20px; line-height: 1.5; }
+.pc-news li { margin-block-end: 10px; }
+.pc-compact .pc-row { padding-block: 8px; margin-block-end: 6px; }
+.pc-compact .pc-cover { width: 40px; height: 40px; border-radius: 9px; }
+
+/* Lot 78 : zones sûres (encoche, barre du bas de l'iPhone), avec viewport-fit=cover. env() vaut 0 ailleurs : rien ne
+   change. Gauche et droite sont celles de l'écran, pas du texte : propriétés physiques exprès. */
+.pc-page .top { padding-top: calc(14px + env(safe-area-inset-top)); padding-left: max(32px, calc((100vw - 1500px) / 2 + 32px), calc(env(safe-area-inset-left) + 16px)); padding-right: max(32px, calc((100vw - 1500px) / 2 + 32px), calc(env(safe-area-inset-right) + 16px)); }
+.pc-page main { padding-left: max(32px, calc(env(safe-area-inset-left) + 16px)); padding-right: max(32px, calc(env(safe-area-inset-right) + 16px)); padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+.pc-page .toast { bottom: calc(28px + env(safe-area-inset-bottom)); }
+.pc-page .modal { padding: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+@media (max-width: 760px) {
+  .pc-page .top { padding-top: calc(12px + env(safe-area-inset-top)); padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
+  .pc-page main { padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
+}
+
+/* Lot 81 : recherche, tri et PS5 affichée dans Jeux. */
+.pc-gtools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.pc-gtools input, .pc-gtools select { min-height: 44px; }
+.pc-gtools input { flex: 1 1 220px; min-width: 0; max-width: 420px; font-size: 16px; }
+
+/* Installer sur… : le jeu en tête, puis une ligne par PS5. */
+.pc-dephead { margin-bottom: 12px; }
+.pc-depjob { margin: 0 0 18px; display: grid; gap: 8px; }
+.pc-depjob .pc-depline { margin-inline-start: 28px; }
+.pc .primary.small, .pc-depjob .danger.small { padding: 6px 14px; font-size: 13px; font-weight: 600; }
+
+/* Lot 82 : Jeux en grille de jaquettes (la liste en option). content-visibility : le navigateur ne dessine que l'écran. */
+.pc-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px 18px; }
+.pc-tile { display: flex; flex-direction: column; align-items: stretch; gap: 2px; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); text-align: start; font: inherit; cursor: pointer; border-radius: 18px; content-visibility: auto; contain-intrinsic-size: auto 200px auto 260px; }
+.pc-tilecover { position: relative; display: block; aspect-ratio: 1; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 22px rgba(0, 0, 0, .28); margin: 4px 4px 8px; }
+.pc-tilecover .pc-cover { width: 100%; height: 100%; border-radius: 0; }
+.pc-tilecover .pc-cover .placeholder { padding: 16px; font-size: 17px; align-items: flex-start; }
+.pc-tile b, .pc-tile small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0 6px; }
+.pc-tile small { color: var(--muted); font-size: 13px; }
+.pc-tile:hover .pc-tilecover { box-shadow: 0 0 0 2px color-mix(in srgb, var(--pc) 60%, transparent), 0 10px 26px rgba(0, 0, 0, .34); }
+.pc-tile:focus-visible { outline: none; }
+.pc-tile:focus-visible .pc-tilecover, .pc-tile.on .pc-tilecover { box-shadow: 0 0 0 4px var(--pc); }
+.pc-ons { position: absolute; inset-inline: 8px; bottom: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
+.pc-on { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 3px 9px; border-radius: 12px; background: rgb(10, 8, 24); color: #fff; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-on i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.pc-layout { margin: 0; }
+.pc-pick { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5; margin: 18px 0 0; }
+.pc-pick .pc-row { background: var(--bg); box-shadow: 0 10px 34px rgba(0, 0, 0, .5); border: 2px solid var(--pc); }
+@media (max-width: 700px) { .pc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; } .pc-tilecover .pc-cover .placeholder { font-size: 14px; padding: 10px; } }
+
+/* Lot 84 : Boutique (fiche) et Payloads. */
+.pc-tilecover .pc-cover { display: block; }
+.pc-shopapp { display: grid; grid-template-columns: minmax(160px, 260px) 1fr; gap: 24px; align-items: start; }
+.pc-shopapp .pc-cover { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 22px; overflow: hidden; }
+.pc-shopapp dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0 0 14px; }
+.pc-shopapp dt { color: var(--muted); }
+.pc-shopapp dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .pc-shopapp { grid-template-columns: 1fr; } .pc-shopapp .pc-cover { max-width: 200px; } }
+@media (max-width: 700px) { .pc-table .pc-mem { display: block; width: 64px; margin: 0 0 4px; } .pc-table th, .pc-table td { padding-inline: 6px; } .pc-table td { overflow-wrap: anywhere; } }
+
+/* Lot 85 : assistant « Jouer à distance ». */
+.pc-remote { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.pc-remote li { margin: 0 0 10px; }
+@media (max-width: 900px) { .pc-remote { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+
+/* Accueil : joueurs, galerie, trophées, santé (hub.js). */
+.pc-hub { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+.pc-hub button { min-height: 48px; font-size: 16px; padding: 10px 24px; }
+.pc-hubgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 16px; }
+.pc-hubcard { border: 1px solid var(--line, color-mix(in srgb, var(--text) 14%, transparent)); border-radius: 20px; padding: 18px 20px; margin: 0 0 16px; background: color-mix(in srgb, var(--text) 4%, var(--bg)); min-width: 0; }
+.pc-hubgrid .pc-hubcard { margin: 0; }
+.pc-hubcard h3 { margin: 0; font-size: 22px; } .pc-hubcard small { display: block; color: var(--muted); } .pc-hubcard small.ok { color: var(--ok, #2f9e6b); }
+.pc-hubhead { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+.pc-hubnums { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: 10px 0; } .pc-hubnums dt { font-size: 12px; color: var(--muted); } .pc-hubnums dd { margin: 2px 0 0; font-size: 22px; font-weight: 650; } .pc-hubnums dd.warn { color: var(--warn); }
+.pc-hubgames { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 12px; margin: 10px 0; } .pc-hubgames > div { min-width: 0; } .pc-hubgames .pc-cover { width: 100%; height: auto; aspect-ratio: 1; } .pc-hubgames small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.pc-hubrule { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } .pc-hubrule select { min-height: 44px; max-width: 100%; }
+.pc-hubdisks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; margin: 12px 0; }
+.pc-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 18px 14px; }
+.pc-shot { min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 240px auto 210px; } .pc-shot button { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: color-mix(in srgb, var(--text) 10%, var(--bg)); cursor: pointer; } .pc-shot img { width: 100%; height: 100%; object-fit: cover; display: block; } .pc-shot .pc-on { position: absolute; inset-inline-start: 8px; top: 8px; } .pc-shot.on button, .pc-shot button:focus-visible { box-shadow: 0 0 0 4px var(--pc); outline: none; }
+.pc-shot label { display: flex; align-items: center; gap: 8px; min-height: 44px; } .pc-shot label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .pc-shot small { color: var(--muted); }
+.pc-viewer { position: fixed; inset: 0; z-index: 40; background: #000; display: flex; flex-direction: column; } .pc-viewer img, .pc-viewer video { flex: 1; min-height: 0; width: 100%; object-fit: contain; } .pc-viewer p { color: #fff; margin: auto; padding: 20px; }
+.pc-viewbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; color: #fff; } .pc-viewbar b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pc-viewbar button { min-height: 44px; }
+.pc-trp { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; flex: none; } .pc-trpplayers { display: grid; gap: 8px; justify-items: end; } .pc-trpplayers > div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+@media (max-width: 700px) { .pc-hub { display: grid; grid-template-columns: 1fr 1fr; } .pc-trprow { display: block; } .pc-trpplayers { justify-items: start; margin-top: 10px; } .pc-trpplayers > div { justify-content: flex-start; } }
+body:has(.pc-viewer) .top { visibility: hidden; }  /* la visionneuse couvre tout */
+
+/* Palette, dépannage, organisateur. */
+.pc-hub kbd { font: inherit; font-size: 12px; opacity: .7; border: 1px solid currentColor; border-radius: 6px; padding: 1px 6px; margin-inline-start: 6px; }
+.pc-pal { position: fixed; inset: 0; z-index: 60; background: rgb(0 0 0 / .55); display: grid; justify-items: center; align-items: start; padding: 10vh 16px 16px; }
+.pc-palbox { width: min(640px, 100%); background: var(--bg); color: var(--text); border: 1px solid color-mix(in srgb, var(--text) 20%, transparent); border-radius: 20px; padding: 14px; box-shadow: 0 20px 60px rgb(0 0 0 / .5); }
+.pc-palbox input { width: 100%; max-width: none; min-height: 48px; font-size: 17px; box-sizing: border-box; }
+#pc-pal-list { max-height: 50vh; overflow: auto; margin-top: 10px; display: grid; gap: 4px; }
+#pc-pal-list button { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; } #pc-pal-list button.on { background: color-mix(in srgb, var(--pc) 24%, transparent); } #pc-pal-list small { color: var(--muted); }
+.pc-qr { width: min(260px, 100%); height: auto; display: block; border-radius: 12px; }
+.pc-crop { position: relative; touch-action: none; cursor: crosshair; user-select: none; border-radius: 12px; overflow: hidden; background: #000; } .pc-crop img { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; pointer-events: none; }
+.pc-cropbox { position: absolute; border: 3px solid var(--pc); box-shadow: 0 0 0 100vmax rgb(0 0 0 / 55%); pointer-events: none; }  /* 30/11 : Recadrer, le dehors assombri */
+/* C29b : la carte d'invitation (code QR, code court en grand, lien) */
+.pc-invcard { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.pc-invcard > div { flex: 1 1 220px; min-width: 0; }
+.pc-invcard input { width: 100%; }
+.pc-invcode { font-size: 2.2em; font-weight: 700; letter-spacing: .18em; margin: 4px 0 10px; color: var(--pc); }
+.pc-org { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+@media (max-width: 700px) { .pc-hub kbd { display: none; } .pc-hub { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pc-hub button { min-width: 0; padding-inline: 8px; overflow-wrap: anywhere; } }
+.pc-help { border-bottom: 1px solid color-mix(in srgb, var(--text) 14%, transparent); } .pc-help summary { padding: 10px 0; min-height: 44px; box-sizing: border-box; cursor: pointer; } .pc-help p { margin: 0 0 12px; }
+.pc-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; margin: 12px 0; } .pc-days > div { text-align: center; min-width: 0; } .pc-days i { display: block; border-radius: 6px 6px 2px 2px; background: var(--accent); } .pc-days i.none { background: color-mix(in srgb, var(--text) 24%, transparent); } .pc-days small { font-size: 12px; overflow-wrap: anywhere; }
+.pc-grades { display: inline-flex; gap: 12px; align-items: center; } .pc-grade { display: inline-flex; gap: 5px; align-items: center; } .pc-grade::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #cd8c5a; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 30%, transparent); } .pc-grade.gP::before { background: #96c8ff; } .pc-grade.gG::before { background: #f0c85a; } .pc-grade.gS::before { background: #c8cdd7; }
+.pc-plgames { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); } .pc-plgames button { background: none; border: 0; padding: 0; margin: 0; text-align: start; color: inherit; min-width: 0; cursor: pointer; font: inherit; } .pc-plgames small { display: block; } .pc-hubopen { margin: 6px 0; }
+.pc-hubcard small.pc-allps5 { color: var(--text); font-weight: 600; margin-top: 4px; }
+/* 0.3 « Maison » : la jaquette du jeu en cours à la place de la console, la santé en petit */
+.pc-card .pc-cover { width: 92px; height: 92px; border-radius: 14px; overflow: hidden; }
+.pc-card .pc-vit { opacity: .8; font-variant-numeric: tabular-nums; }
+
+/* 0.6 « Souvenirs » : le bilan de la maison */
+.pc-rcp-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pc-rcp-bigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 12px 0 20px; }
+.pc-rcp-big { background: var(--card, rgba(255,255,255,.06)); border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; }
+.pc-rcp-big small { color: var(--muted, #93a0b6); }
+.pc-rcp-big b { font-size: 2em; font-weight: 600; }
+.pc-rcp-facts { margin: 16px 0; padding-inline-start: 20px; line-height: 1.7; }
+.pc-rcp-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 200px)); gap: 10px; }  /* 3.2.62 : miniatures plus petites */
+.pc-rcp-shots img { width: 100%; border-radius: 10px; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* 0.6 « Souvenirs » : la frise des moments forts */
+.pc-mom.platinum b, .pc-mom.hours b { color: var(--accent, #4c8dff); }
+.pc-mom.new_game b { color: var(--ok, #3fb950); }
+
+/* Maison : « Détails » sur chaque carte (la carte entière ouvre la fiche) */
+.pc-card .pc-det { display: inline-block; margin-block-start: 8px; padding: 2px 12px; border-radius: 999px; background: color-mix(in srgb, var(--text) 10%, transparent); font-size: .85em; }
+/* C27 : l'ambiance de Backup Center : l'image floue du jeu en cours, à droite, fondue dans le fond (le navigateur floute) */
+.pc-herobg { position: fixed; top: 0; right: 0; width: 62vw; height: 100vh; background-size: cover; background-position: center; filter: blur(48px) saturate(1.15); opacity: .32; pointer-events: none; z-index: -1;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%), linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to right, transparent, #000 45%); }
+@media (prefers-reduced-motion: no-preference) { .pc-herobg { transition: background-image .6s ease; } }
+.pc-dim { opacity: .6; }  /* C18 : une PS5 pas prête pour la soirée */
+label.pc-card input[type=checkbox] { width: 22px; height: 22px; margin: 0 12px 0 0; flex: none; }
+.pc-week-row { display: flex; gap: 18px; flex-wrap: wrap; }  /* C34 : grandes jaquettes de la semaine */
+.pc-week-tile { width: 160px; display: flex; flex-direction: column; gap: 4px; }
+.pc-week-tile b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* C35 : une seule pastille pour les vues et les filtres (comme la télé) : verre, trait d accent sous l active, jamais un fond plein. */
+.pc .pills:not(.pc-top .pills) button.active { background: rgba(255, 255, 255, .16); color: var(--text); box-shadow: inset 0 -3px 0 var(--pc); font-weight: 600; }
+[data-theme="clair"] .pc .pills:not(.pc-top .pills) button.active { background: rgba(0, 0, 0, .07); color: var(--text); }
+/* 29/11 : « À sauvegarder » : la règle sur une seule ligne, sous le titre */
+.pc-rule { display: flex; gap: 10px; align-items: center; } .pc-oneline { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+/* 29/11 : Notifications et sons : les deux sections, en pastilles sous la rangée des rubriques */
+.pc-subviews { margin: 6px 0 10px; } .pc-subviews button { font-size: 0.9em; }
+
+/* C39b « En jeu » : la bande en haut de la page et les tuiles de l'écran */
+.pc-ingstrip { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 14px; margin-block: 0 10px; border-radius: 12px; background: color-mix(in srgb, var(--pc) 16%, var(--bg)); } .pc-ingstrip span { min-width: 0; flex: 1; color: var(--muted); } .pc-ingstrip button { margin-inline-start: auto; }
+.pc-ingtiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-block: 0 12px; } .pc-ingtile { display: grid; gap: 4px; min-width: 0; } .pc-ingtile b { font-size: 1.5rem; } .pc-ingtile .pc-warn { color: var(--warn, #ffb454); }
+
+/* 1/12 : une notification pas encore vue : une marque à gauche */
+.pc-row.pc-unread { box-shadow: inset 4px 0 0 var(--pc); }
+.pc-notes6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 18px; text-align: start; } .pc-notes6 .pc-line { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pc-notes6 .pc-read b { font-weight: 400; color: var(--muted); }
+
+/* C41 : l'historique de Santé */
+.pc-hist { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-block: 8px; } .pc-histbox { display: grid; gap: 2px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--text) 5%, var(--bg)); } .pc-histbox b { font-size: 1.2rem; font-variant-numeric: tabular-nums; } .pc-spark { width: 100%; height: 56px; display: block; }
+
+/* 1/12 : « Masquer » posé sur sa tuile : le cadre et la tuile ont la même taille, le bouton dans le coin, la tuile lui laisse la place */
+.pc-hidewrap { position: relative; display: grid; min-width: 0; } .pc-hidewrap > :not(.pc-hide) { width: 100%; height: 100%; box-sizing: border-box; padding-inline-end: 96px; }
+.pc-hidewrap > .pc-hide { position: absolute; top: 8px; inset-inline-end: 8px; }
+/* 2/12 : Paramètres › Commencer, une carte par étape (comme la télé et Backup Center) ; titres de groupe en petites capitales */
+.pc-caps { text-transform: uppercase; }
+.pc-step small + small { margin-top: 4px; }

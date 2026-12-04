@@ -1,0 +1,5 @@
+libssh2-1.11.1 (BSD-3-Clause) — https://github.com/libssh2/libssh2/releases/tag/libssh2-1.11.1
+libssh2-1.11.1.tar.gz sha256 d9ec76cbe34db98eec3539fe2c899d26b0c837cb3eb466a56b0f109cabf658f7
+Copié : include/, src/, COPYING. Moteur de chiffrement : mbedTLS (engine/third_party/mbedtls).
+Retouche PS5 Backup Center : src/mbedtls.c, _libssh2_mbedtls_pub_priv_key : « int ret = 0; » (variable non initialisée dans 1.11.1 : la connexion par clé échouait sans message).
+Retouche PS5 Backup Center : src/mbedtls.c, gen_publickey_from_rsa réécrite : avancer après e et n, et octet nul devant un nombre dont le premier bit vaut 1 (format SSH mpint) ; sans quoi le serveur refuse la clé. NB : mbedtls.c est compilé à travers crypto.c.
