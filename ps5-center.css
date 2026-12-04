@@ -1,0 +1,9 @@
+/* PS5 Center : le gabarit de Backup Center (site.css), en violet pour le thème Nuit ; quelques ajouts. */
+body:not([data-theme]),body[data-theme="night"]{--accent:#b49cff;--glow:#2a1660;--line:#2c2a55;--panel:#141433}
+.pill{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);vertical-align:middle;white-space:nowrap}
+.pc-phones{display:flex;gap:16px;justify-content:center}.pc-phones img{max-width:46%;border-radius:17px;border:1px solid var(--line)}
+footer small{display:block;margin-top:8px;opacity:.8}
+.story figure img{border:1px solid var(--line)}
+article table{margin:18px 0}
+.pc-tile{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line);margin-bottom:12px}
+.architecture figure>img{border-radius:17px;border:1px solid var(--line);margin-bottom:14px}
